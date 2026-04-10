@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Abu Jamal ❤️ Ne’ma · Eternal Love</title>
+  <!-- Elegant fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&family=Great+Vibes&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0b0408; /* deep black-red base */
+      font-family: 'Cormorant Garamond', serif;
+      color: #fce9e9;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* canvas background — hearts & sparkles */
+    #love-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* main content layer */
+    .wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.8rem 2.5rem;
+      backdrop-filter: blur(2px);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* luxury animated gradient overlay */
+    .gradient-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(180, 40, 60, 0.18) 0%, rgba(10, 2, 8, 0.5) 80%);
+      z-index: 1;
+      pointer-events: none;
+      animation: breatheGradient 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes breatheGradient {
+      0% { opacity: 0.5; transform: scale(1); background: radial-gradient(circle at 30% 30%, rgba(200, 50, 70, 0.2) 0%, #0a0208 90%); }
+      100% { opacity: 0.9; transform: scale(1.02); background: radial-gradient(circle at 70% 60%, rgba(220, 80, 100, 0.25) 0%, #14010c 95%); }
+    }
+
+    /* ===== TYPOGRAPHY & GLOW ===== */
+    h1, h2, h3 {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    .hero {
+      text-align: center;
+      margin: 2.5rem 0 2rem;
+      animation: fadeUp 1.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-title {
+      font-size: clamp(2.3rem, 10vw, 4.5rem);
+      font-weight: 700;
+      text-shadow: 0 0 15px #ff99aa, 0 0 40px #d44c66, 0 0 80px #b81b3c;
+      background: linear-gradient(135deg, #ffd7de 0%, #ffb7c5 40%, #f9d7b0 70%, #e6b0aa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      word-break: break-word;
+    }
+
+    .arabic-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      font-weight: 600;
+      color: #fad1d9;
+      text-shadow: 0 0 20px #e65c7a, 0 0 40px #c43a5e;
+      direction: rtl;
+      margin-top: 0.25rem;
+      letter-spacing: 2px;
+      animation: softGlow 3s infinite alternate;
+    }
+
+    @keyframes softGlow {
+      from { text-shadow: 0 0 10px #ffb0c3, 0 0 25px #b34e67; }
+      to { text-shadow: 0 0 20px #ffd0d9, 0 0 50px #d96b83; }
+    }
+
+    /* love messages carousel */
+    .message-carousel {
+      background: rgba(10, 2, 6, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(230, 150, 160, 0.5);
+      border-radius: 60px 20px 60px 20px;
+      padding: 1.8rem 1.8rem;
+      margin: 2.2rem 0;
+      box-shadow: 0 0 40px rgba(210, 60, 90, 0.25), inset 0 0 15px rgba(255, 200, 210, 0.1);
+      transition: all 0.3s;
+    }
+
+    .message-text {
+      font-size: clamp(1.3rem, 5vw, 2rem);
+      font-weight: 400;
+      font-family: 'Cormorant Garamond', serif;
+      text-align: center;
+      line-height: 1.6;
+      color: #ffe4e9;
+      text-shadow: 0 0 8px #c94f6e;
+      min-height: 6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease;
+      opacity: 1;
+    }
+
+    .message-text.fade-out {
+      opacity: 0;
+    }
+
+    .message-arabic {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+
+    /* luxury card */
+    .love-card {
+      background: linear-gradient(145deg, rgba(30, 5, 12, 0.7) 0%, rgba(60, 15, 25, 0.5) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.8px solid;
+      border-image: linear-gradient(45deg, #d4af37, #e6a0b0, #b8865b) 1;
+      border-radius: 30px 8px 30px 8px;
+      padding: 2.2rem 1.8rem;
+      margin: 2rem 0;
+      box-shadow: 0 25px 40px -10px rgba(0,0,0,0.6), 0 0 30px rgba(212, 175, 55, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .love-card::before {
+      content: "❤️";
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.06;
+      bottom: -20px;
+      right: -10px;
+      transform: rotate(15deg);
+      color: #ffb7c5;
+    }
+
+    .card-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #fad6c5;
+      text-shadow: 0 0 25px #d44c66;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-message {
+      font-size: 1.4rem;
+      line-height: 1.7;
+      font-style: italic;
+      color: #f5dfe3;
+      border-left: 3px solid #d4af37;
+      padding-left: 1.5rem;
+    }
+
+    /* signature */
+    .signature {
+      margin-top: 3rem;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.5);
+      padding-top: 2rem;
+    }
+
+    .arabic-signature {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      margin-top: 0.5rem;
+      color: #eec9c9;
+    }
+
+    /* surprise button */
+    .surprise-btn {
+      background: none;
+      border: 2px solid #d4af37;
+      color: #fae1dd;
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      padding: 1.2rem 2.5rem;
+      border-radius: 60px;
+      backdrop-filter: blur(12px);
+      background: rgba(80, 15, 30, 0.25);
+      box-shadow: 0 0 30px #b34e67, inset 0 0 8px #ffd0bb;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 1.5rem 0 1rem;
+      letter-spacing: 3px;
+      width: fit-content;
+      align-self: center;
+    }
+
+    .surprise-btn:hover {
+      background: rgba(180, 50, 70, 0.4);
+      box-shadow: 0 0 50px #e6738a, 0 0 20px gold;
+      transform: scale(1.02);
+      border-color: #f3c3a0;
+    }
+
+    /* hidden message area */
+    .hidden-message {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.8s ease-in-out, opacity 0.6s ease, margin 0.4s;
+      background: rgba(20, 2, 8, 0.6);
+      backdrop-filter: blur(20px);
+      border-radius: 40px 10px 40px 10px;
+      border: 1px solid #d4af37;
+      margin: 0;
+      padding: 0 2rem;
+      color: #ffe2e8;
+      font-size: 1.6rem;
+      text-align: center;
+      box-shadow: inset 0 0 25px #b34e67;
+    }
+
+    .hidden-message.show {
+      max-height: 300px;
+      opacity: 1;
+      margin: 1.8rem 0;
+      padding: 1.8rem 2rem;
+    }
+
+    /* audio controls (mute) */
+    .audio-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid #e6a0b0;
+      border-radius: 50px;
+      padding: 10px 18px;
+      color: #ffd7de;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px #b34e67;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audio-toggle i {
+      font-size: 1.6rem;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .wrapper { padding: 1rem 1.2rem 2rem; }
+      .surprise-btn { font-size: 1.4rem; padding: 1rem 1.8rem; }
+      .card-title { font-size: 2.4rem; }
+      .love-card { padding: 1.5rem; }
+    }
+
+    /* floating decorative elements (CSS only extras) */
+    .floating-gem {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #fdd4b1, #d4af37);
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.5;
+      animation: floatGem 14s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes floatGem {
+      0% { transform: translateY(0px) scale(1); opacity: 0.2; }
+      100% { transform: translateY(-40px) scale(1.5); opacity: 0.6; }
+    }
+
+    /* mute indicator */
+    .mute-text {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- canvas for hearts & sparkles (animated background) -->
+  <canvas id="love-canvas"></canvas>
+  <div class="gradient-overlay"></div>
+
+  <!-- floating css sparkles (extra) -->
+  <div class="floating-gem" style="top: 15%; left: 5%; animation-duration: 18s;"></div>
+  <div class="floating-gem" style="top: 70%; left: 90%; width: 12px; height: 12px; background: #f9acb5; animation-duration: 22s;"></div>
+  <div class="floating-gem" style="top: 40%; left: 80%; width: 6px; height: 6px; animation-duration: 12s;"></div>
+
+  <div class="wrapper">
+    <!-- HERO SECTION -->
+    <div class="hero">
+      <h1 class="main-title">Abu Jamal Abdel Nasser ❤️ Ne’ma</h1>
+      <div class="arabic-title">أبو جمال عبدالناصر ❤️ نعمة</div>
+    </div>
+
+    <!-- LOVE MESSAGES CAROUSEL (animated transition) -->
+    <div class="message-carousel">
+      <div class="message-text" id="loveMessage">You are the poetry my soul always knew.</div>
+    </div>
+
+    <!-- INTERACTIVE BUTTON & HIDDEN SURPRISE -->
+    <button class="surprise-btn" id="surpriseBtn"><i class="fas fa-heart" style="margin-right: 10px;"></i>Click for Surprise ❤️</button>
+    
+    <div class="hidden-message" id="hiddenMessage">
+      <span style="font-size: 2rem; display: block; margin-bottom: 10px;">✨💖✨</span>
+      <span style="font-family: 'Great Vibes', cursive; font-size: 2.3rem;">Ne’ma, you are my forever.</span><br>
+      <span style="font-family: 'Cairo', sans-serif; direction: rtl; display: inline-block; margin-top: 15px;">نعمة، أنتي قدري ونبضي الأبدي.</span>
+      <div style="margin-top: 20px;">💫 كل نبضة حب · Every heartbeat is yours 💫</div>
+    </div>
+
+    <!-- LOVE CARD SECTION -->
+    <div class="love-card">
+      <div class="card-title">To my soulmate, my everything...</div>
+      <div class="card-message">
+        "In every lifetime, I would find you. Your love is the gold that lines my darkest nights. Ne’ma, you are the miracle I prayed for."
+        <div style="margin-top: 20px; font-family: 'Cairo', sans-serif; direction: rtl; opacity: 0.9;">نعمة، أنتي الحلم الذي لا أريد الاستيقاظ منه.</div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="signature">
+      <div>Made with love by Abu Jamal ❤️</div>
+      <div class="arabic-signature">صُنع بكل حب من أبو جمال</div>
+    </div>
+  </div>
+
+  <!-- AUDIO TOGGLE (mute/unmute) -->
+  <div class="audio-toggle" id="audioToggle">
+    <i class="fas fa-volume-up" id="volumeIcon"></i>
+    <span class="mute-text" id="muteLabel">Music On</span>
+  </div>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // ---------- CANVAS: floating hearts + sparkles (cinematic) ----------
+      const canvas = document.getElementById('love-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      let burstHearts = []; // for explosion effect
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // heart shape utility
+      function drawHeart(ctx, x, y, size, color, glow = true) {
+        ctx.save();
+        ctx.shadowColor = glow ? '#ff6f91' : 'transparent';
+        ctx.shadowBlur = glow ? 20 : 0;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size;
+        ctx.moveTo(x, y - s*0.3);
+        ctx.bezierCurveTo(x - s*0.5, y - s*0.8, x - s, y + s*0.2, x, y + s*0.7);
+        ctx.bezierCurveTo(x + s, y + s*0.2, x + s*0.5, y - s*0.8, x, y - s*0.3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSparkle(ctx, x, y, rad, color) {
+        ctx.save();
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 15;
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        // extra cross sparkle
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(x, y, rad*0.4, 0, Math.PI*2);
+        ctx.fillStyle = '#fff9e6';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // init particles (hearts + sparkles)
+      function initParticles(count = 60) {
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const isHeart = Math.random() > 0.3;
+          particles.push({
+            type: isHeart ? 'heart' : 'sparkle',
+            x: Math.random() * width,
+            y: Math.random() * height * 1.2,
+            size: isHeart ? 8 + Math.random() * 24 : 2 + Math.random() * 8,
+            speedY: 0.2 + Math.random() * 0.9,
+            speedX: (Math.random() - 0.5) * 0.2,
+            opacity: 0.4 + Math.random() * 0.6,
+            color: isHeart ? 
+              `rgba(220, ${70 + Math.floor(Math.random()*80)}, ${100+Math.floor(Math.random()*60)}, ${0.5+Math.random()*0.4})` 
+              : `rgba(255, ${200+Math.floor(Math.random()*55)}, ${180+Math.random()*75}, 0.7)`,
+            glow: true,
+            rotation: Math.random() * Math.PI
+          });
+        }
+      }
+      initParticles(70);
+
+      // burst hearts explosion (triggered by surprise)
+      function addHeartBurst(centerX, centerY) {
+        for (let i=0; i<18; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2 + Math.random() * 9;
+          burstHearts.push({
+            x: centerX, y: centerY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 10 + Math.random() * 25,
+            color: `rgba(240, ${80+Math.floor(Math.random()*100)}, ${130+Math.floor(Math.random()*70)}, 0.9)`,
+            life: 1.0,
+            fade: 0.015 + Math.random()*0.02
+          });
+        }
+      }
+
+      // animation loop
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        
+        // update and draw floating particles
+        for (let p of particles) {
+          p.y -= p.speedY * 0.7;
+          p.x += p.speedX;
+          // wrap around
+          if (p.y < -50) { p.y = height + 30; p.x = Math.random() * width; }
+          if (p.x > width+30) p.x = -20;
+          if (p.x < -30) p.x = width+20;
+          
+          ctx.globalAlpha = p.opacity * 0.9;
+          if (p.type === 'heart') {
+            drawHeart(ctx, p.x, p.y, p.size, p.color, true);
+          } else {
+            drawSparkle(ctx, p.x, p.y, p.size * 0.7, p.color);
+          }
+        }
+
+        // burst hearts (explosion)
+        for (let i=burstHearts.length-1; i>=0; i--) {
+          const b = burstHearts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.08; // gravity
+          b.vx *= 0.99;
+          b.life -= b.fade;
+          if (b.life <= 0.02 || b.y > height+50 || b.x < -50 || b.x > width+50) {
+            burstHearts.splice(i,1);
+            continue;
+          }
+          ctx.globalAlpha = b.life * 0.8;
+          drawHeart(ctx, b.x, b.y, b.size * b.life, b.color, true);
+        }
+        
+        ctx.globalAlpha = 1.0;
+        requestAnimationFrame(animateCanvas);
+      }
+      animateCanvas();
+
+      // update particles on resize (reposition)
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles(65);
+      });
+
+      // ---------- LOVE MESSAGES CAROUSEL (fade / typing feel) ----------
+      const messages = [
+        { en: "You are the poetry my soul always knew.", ar: "أنتي القصيدة التي عرفتها روحي دائماً." },
+        { en: "Every heartbeat whispers your name, Ne’ma.", ar: "كل نبضة تهمس باسمش، نعمة." },
+        { en: "In your eyes, I found my forever home.", ar: "في عينيكِ وجدتُ موطني الأبدي." },
+        { en: "My love for you is deeper than the ocean.", ar: "حبي لك أعمق من المحيط فديت رجولك نعمتي نعمة." },
+        { en: "You are the miracle that makes life divine.", ar: "أنتي المعجزة التي تجعل الحياة إلهية." }
+      ];
+      
+      const msgEl = document.getElementById('loveMessage');
+      let msgIndex = 0;
+      let isArabic = false;
+
+      function updateMessage() {
+        msgEl.classList.add('fade-out');
+        setTimeout(() => {
+          const msg = messages[msgIndex];
+          if (isArabic) {
+            msgEl.textContent = msg.ar;
+            msgEl.classList.add('message-arabic');
+          } else {
+            msgEl.textContent = msg.en;
+            msgEl.classList.remove('message-arabic');
+          }
+          msgEl.classList.remove('fade-out');
+          // toggle language for next
+          isArabic = !isArabic;
+          if (!isArabic) {
+            msgIndex = (msgIndex + 1) % messages.length;
+          }
+        }, 400);
+      }
+      
+      setInterval(updateMessage, 4800);
+      // start with English
+      setTimeout(() => {
+        msgEl.textContent = messages[0].en;
+      }, 100);
+
+      // ---------- WEB AUDIO (romantic generative ambient) ----------
+      let audioCtx = null;
+      let isPlaying = false;
+      let gainNode = null;
+      let oscillatorNodes = [];
+      let muteState = false; // false = music on (if playing)
+      const volumeIcon = document.getElementById('volumeIcon');
+      const muteLabel = document.getElementById('muteLabel');
+      
+      function initAudio() {
+        if (audioCtx) return;
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          gainNode = audioCtx.createGain();
+          gainNode.gain.value = 0.12; // soft romantic level
+          gainNode.connect(audioCtx.destination);
+        } catch(e) { console.warn("Audio not supported"); }
+      }
+
+      function startRomanticAmbient() {
+        if (!audioCtx) initAudio();
+        if (!audioCtx) return;
+        if (isPlaying) return;
+        
+        // resume if suspended
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        
+        const now = audioCtx.currentTime;
+        // create a soft pad chord progression (C major 7, Am9, Fmaj7, G)
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 349.23], // Fmaj7
+          [196.00, 246.94, 293.66, 369.99]  // G add9
+        ];
+        
+        let chordIndex = 0;
+        function scheduleChord() {
+          if (!isPlaying) return;
+          const chord = chords[chordIndex % chords.length];
+          chord.forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const oscGain = audioCtx.createGain();
+            oscGain.gain.setValueAtTime(0, audioCtx.currentTime);
+            oscGain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.8);
+            oscGain.gain.linearRampToValueAtTime(0.05, audioCtx.currentTime + 3.5);
+            osc.connect(oscGain);
+            oscGain.connect(gainNode);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 4.5);
+            oscillatorNodes.push(osc);
+          });
+          chordIndex++;
+          setTimeout(() => scheduleChord(), 4200);
+        }
+        
+        isPlaying = true;
+        scheduleChord();
+        
+        // additional soft shimmer (high freq)
+        const shimmer = audioCtx.createOscillator();
+        shimmer.type = 'triangle';
+        shimmer.frequency.value = 880;
+        const shimmerGain = audioCtx.createGain();
+        shimmerGain.gain.value = 0.02;
+        shimmer.connect(shimmerGain);
+        shimmerGain.connect(gainNode);
+        shimmer.start();
+        oscillatorNodes.push(shimmer);
+        
+        updateAudioIcon();
+      }
+
+      function stopAudio() {
+        if (!audioCtx) return;
+        oscillatorNodes.forEach(osc => { try { osc.stop(); } catch(e){} });
+        oscillatorNodes = [];
+        isPlaying = false;
+        audioCtx.close();
+        audioCtx = null;
+        updateAudioIcon();
+      }
+
+      function toggleMute() {
+        if (!audioCtx || !gainNode) return;
+        muteState = !muteState;
+        gainNode.gain.value = muteState ? 0.0 : 0.12;
+        updateAudioIcon();
+      }
+
+      function updateAudioIcon() {
+        if (!audioCtx || !isPlaying) {
+          volumeIcon.className = 'fas fa-volume-mute';
+          muteLabel.textContent = 'Play Music';
+          return;
+        }
+        if (muteState) {
+          volumeIcon.className = 'fas fa-volume-mute';
+          muteLabel.textContent = 'Unmute';
+        } else {
+          volumeIcon.className = 'fas fa-volume-up';
+          muteLabel.textContent = 'Music On';
+        }
+      }
+
+      const audioToggle = document.getElementById('audioToggle');
+      audioToggle.addEventListener('click', () => {
+        if (!audioCtx || !isPlaying) {
+          // start music
+          initAudio();
+          if (audioCtx) {
+            startRomanticAmbient();
+            muteState = false;
+          }
+        } else {
+          toggleMute();
+        }
+      });
+
+      // ---------- SURPRISE BUTTON (hidden message + hearts explosion + start music) ----------
+      const surpriseBtn = document.getElementById('surpriseBtn');
+      const hiddenMsgDiv = document.getElementById('hiddenMessage');
+      
+      surpriseBtn.addEventListener('click', () => {
+        // show hidden message
+        hiddenMsgDiv.classList.add('show');
+        
+        // trigger heart explosion (from center-ish)
+        const centerX = width * 0.5;
+        const centerY = height * 0.4;
+        addHeartBurst(centerX, centerY);
+        setTimeout(() => addHeartBurst(width*0.3, height*0.5), 100);
+        setTimeout(() => addHeartBurst(width*0.7, height*0.6), 200);
+        
+        // start music if not playing
+        if (!audioCtx || !isPlaying) {
+          initAudio();
+          if (audioCtx) {
+            startRomanticAmbient();
+            muteState = false;
+          }
+        } else if (muteState) {
+          // unmute if muted
+          muteState = false;
+          gainNode.gain.value = 0.12;
+          updateAudioIcon();
+        }
+        
+        // extra glow effect on button
+        surpriseBtn.style.boxShadow = '0 0 60px #ff9eb5, 0 0 120px gold';
+        setTimeout(() => surpriseBtn.style.boxShadow = '', 800);
+      });
+
+      // Additional: if canvas click triggers mini burst (romantic detail)
+      canvas.addEventListener('click', (e) => {
+        addHeartBurst(e.clientX, e.clientY);
+      });
+
+      // preps for mobile
+      window.addEventListener('touchstart', () => {
+        // allow audio context start on user gesture
+        if (!audioCtx) initAudio();
+      }, { once: true });
+
+      // Ensure music can start on first interaction if needed, but button handles.
+      
+      // Extra: add hearts burst after page load (welcoming)
+      setTimeout(() => {
+        addHeartBurst(width*0.5, height*0.3);
+        addHeartBurst(width*0.8, height*0.2);
+      }, 400);
+
+      // responsive signature adjustment
+    })();
+  </script>
+</body>
+</html>
